@@ -238,4 +238,4 @@ TanStack Start usa rutas basadas en archivos: no mover páginas fuera de `src/ro
 
 ## 11. Traspaso de accesos recomendado
 
-El responsable actual debe transferir por un gestor seguro: cuenta/correo administrador, acceso al proyecto Supabase, Vercel, Lovable, dominio/DNS, Brevo, Wompi (compras de servicios) y PayPal. Comparte las claves de servicio solo con quien realmente las necesite y revócalas/rotálas al cambiar de responsable. Después del traspaso, prueba inicio de sesión, registro, correo, carga de catálogo y pagos en modo de prueba.
+El responsable actual debe transferir por un gestor seguro: cuenta/correo administrador, acceso al proyecto Supabase, Vercel, Lovable, dominio/DNS, Brevo,(compras de servicios) y PayPal. Comparte las claves de servicio solo con quien realmente las necesite y revócalas/rotálas al cambiar de responsable. Después del traspaso, prueba inicio de sesión, registro, correo, carga de catálogo y pagos en modo de prueba.
