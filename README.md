@@ -6,9 +6,7 @@ Guía funcional y técnica para operar, configurar y mantener el sitio web de Fu
 
 ## 1. Sitio y accesos
 
-- **Sitio publicado en Lovable:** <https://green-foundation-hub.lovable.app>
 - **Dominio canónico configurado en SEO:** <https://www.fundacioncalidad.org>
-- **Proyecto de Lovable:** <https://lovable.dev/projects/738487e1-038a-46f3-8f4a-7d9913f94910>
 - **Acceso de administración:** abre `/login` en el dominio publicado, por ejemplo `https://www.fundacioncalidad.org/login`.
 - **Panel privado:** `/admin`; requiere iniciar sesión como administrador.
 
