@@ -13,7 +13,7 @@ import {
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { contact } from "@/content/site";
-import { sendContactMessage } from "@/lib/contact-server";
+import { sendContactMessage } from "@/lib/server/contact-server";
 
 const socialIcons: Record<string, typeof Instagram> = {
   Instagram,

@@ -4,8 +4,8 @@ import { z } from "zod";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { CustomerAuthShell } from "@/components/CustomerAuthShell";
-import { completeCustomerSessionFn } from "@/lib/customer-auth-server";
-import { startServicePurchaseFn } from "@/lib/purchase-server";
+import { completeCustomerSessionFn } from "@/lib/server/customer-auth-server";
+import { startServicePurchaseFn } from "@/lib/server/purchase-server";
 
 export const Route = createFileRoute("/cuenta/confirmar")({
   validateSearch: (search) => z.object({ serviceId: z.string().uuid().optional() }).parse(search),

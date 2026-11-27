@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { processPayPalEvent } from "@/lib/purchase-server";
+import { processPayPalEvent } from "@/lib/server/purchase-server";
 
 export const Route = createFileRoute("/api/paypal-event")({
   server: {

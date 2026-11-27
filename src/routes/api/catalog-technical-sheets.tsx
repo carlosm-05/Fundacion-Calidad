@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { getAdminSessionForServer } from "@/lib/auth-server";
+import { getAdminSessionForServer } from "@/lib/server/auth-server";
 
 const BUCKET = "catalog-technical-sheets";
 const MAX_FILE_SIZE = 20 * 1024 * 1024;

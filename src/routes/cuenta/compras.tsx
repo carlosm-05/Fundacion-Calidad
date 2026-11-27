@@ -4,8 +4,8 @@ import { CustomerAuthShell } from "@/components/CustomerAuthShell";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { customerSessionFn, logoutCustomerFn } from "@/lib/customer-auth-server";
-import { getCustomerPurchasesFn, type CustomerPurchase } from "@/lib/purchase-server";
+import { customerSessionFn, logoutCustomerFn } from "@/lib/server/customer-auth-server";
+import { getCustomerPurchasesFn, type CustomerPurchase } from "@/lib/server/purchase-server";
 
 export const Route = createFileRoute("/cuenta/compras")({
   beforeLoad: async () => {

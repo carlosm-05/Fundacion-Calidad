@@ -4,7 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CustomerAuthShell } from "@/components/CustomerAuthShell";
-import { customerSessionFn, updateCustomerPasswordFn } from "@/lib/customer-auth-server";
+import { customerSessionFn, updateCustomerPasswordFn } from "@/lib/server/customer-auth-server";
 
 export const Route = createFileRoute("/cuenta/restablecer")({
   beforeLoad: async () => {

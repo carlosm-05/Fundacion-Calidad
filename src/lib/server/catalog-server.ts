@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { getAdminSessionForServer } from "@/lib/auth-server";
+import { getAdminSessionForServer } from "@/lib/server/auth-server";
 
 type CatalogKind = "product" | "service";
 

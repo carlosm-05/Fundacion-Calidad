@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Toaster } from "@/components/ui/sonner";
-import { loginFn, sessionFn } from "@/lib/auth-server";
+import { loginFn, sessionFn } from "@/lib/server/auth-server";
 
 const title = "Acceso administrador | Fundación Calidad";
 const description = "Inicia sesión para administrar el sitio de Fundación Calidad.";

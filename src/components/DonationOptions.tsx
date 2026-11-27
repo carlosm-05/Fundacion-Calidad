@@ -10,13 +10,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { donation } from "@/content/site";
-import {
-  registerOfflineDonationFn,
-  startDonationCheckoutFn,
-  startPayPalDonationCheckoutFn,
-} from "@/lib/purchase-server";
+import { registerOfflineDonationFn, startPayPalDonationCheckoutFn } from "@/lib/server/purchase-server";
 
-type DonationMethodId = "wompi" | "daviplata" | "paypal";
+type DonationMethodId = "daviplata" | "paypal";
 type ReportStatus = "idle" | "sending" | "success" | "error" | "config";
 
 const fieldClass =
@@ -31,7 +27,7 @@ function formatAmount(amount: number, currency: string) {
 }
 
 export function DonationOptions() {
-  const [methodId, setMethodId] = useState<DonationMethodId>("wompi");
+  const [methodId, setMethodId] = useState<DonationMethodId>("daviplata");
   const [amount, setAmount] = useState("10000");
   const [status, setStatus] = useState<ReportStatus>("idle");
   const [copied, setCopied] = useState(false);
@@ -42,12 +38,7 @@ export function DonationOptions() {
   const selectedMethod =
     donation.methods.find((method) => method.id === methodId) ?? donation.methods[0];
 
-  const isReady =
-    selectedMethod.id === "wompi"
-      ? true
-      : selectedMethod.id === "daviplata"
-        ? Boolean(selectedMethod.receiver)
-        : true;
+  const isReady = selectedMethod.id !== "daviplata" || Boolean(selectedMethod.receiver);
   const numericAmount = Number(amount);
   const minimumAmount = selectedMethod.currency === "COP" ? 1000 : 1;
   const maximumAmount = selectedMethod.currency === "COP" ? 100_000_000 : 100_000;
@@ -98,24 +89,6 @@ export function DonationOptions() {
     const formData = new FormData(form);
     setStatus("sending");
     try {
-      if (selectedMethod.id === "wompi") {
-        const result = await startDonationCheckoutFn({
-          data: {
-            nombre: String(formData.get("nombre") ?? ""),
-            correo: String(formData.get("correo") ?? ""),
-            telefono: String(formData.get("telefono") ?? ""),
-            monto: numericAmount,
-            website: String(formData.get("website") ?? ""),
-          },
-        });
-        if (result.ok) {
-          window.location.assign(result.checkoutUrl);
-          return;
-        }
-        setStatus(result.error === "config" ? "config" : "error");
-        return;
-      }
-
       const donor = {
         nombre: String(formData.get("nombre") ?? ""),
         correo: String(formData.get("correo") ?? ""),
@@ -171,11 +144,9 @@ export function DonationOptions() {
                 />
                 <span
                   className={`rounded-full px-3 py-1.5 text-sm font-bold ${
-                    method.id === "wompi"
-                      ? "bg-[#27346a] text-white"
-                      : method.id === "daviplata"
-                        ? "bg-[#e6007e] text-white"
-                        : "bg-[#003087] text-white"
+                    method.id === "daviplata"
+                      ? "bg-[#e6007e] text-white"
+                      : "bg-[#003087] text-white"
                   }`}
                 >
                   {method.name}
@@ -227,13 +198,11 @@ export function DonationOptions() {
                   />
                 </label>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  {method.id === "wompi"
-                    ? "Continuarás al checkout de Wompi. El estado se confirmará mediante una notificación segura de la pasarela."
-                    : method.id === "daviplata"
-                      ? method.receiver
-                        ? "La cuenta receptora se mostrará después de guardar tus datos."
-                        : "No es posible abrir este método en este momento. Inténtalo más tarde."
-                      : null}
+                  {method.id === "daviplata"
+                    ? method.receiver
+                      ? "La cuenta receptora se mostrará después de guardar tus datos."
+                      : "No es posible abrir este método en este momento. Inténtalo más tarde."
+                    : null}
                 </p>
               </div>
             ) : null}
@@ -242,11 +211,7 @@ export function DonationOptions() {
               className="mt-4 w-full"
               onClick={() => openDonationDialog(method.id)}
             >
-              {method.id === "wompi"
-                ? "Donar con Wompi"
-                : method.id === "daviplata"
-                  ? "Donar con DaviPlata"
-                  : "Donar con PayPal"}
+              {method.id === "daviplata" ? "Donar con DaviPlata" : "Donar con PayPal"}
             </Button>
           </div>
         ))}
@@ -284,17 +249,13 @@ export function DonationOptions() {
                   : "No se pudieron guardar los datos"}
               </AlertTitle>
               <AlertDescription>
-                {selectedMethod.id === "wompi"
+                {selectedMethod.id === "paypal"
                   ? status === "config"
-                    ? "El checkout de Wompi aún no está configurado. Inténtalo más tarde o usa una transferencia manual."
-                    : "No se pudo iniciar el checkout. Inténtalo de nuevo más tarde."
-                  : selectedMethod.id === "paypal"
-                    ? status === "config"
-                      ? "PayPal Checkout no está configurado correctamente en el servidor."
-                      : "No se pudo iniciar el checkout de PayPal. Inténtalo de nuevo más tarde."
-                    : status === "config"
-                      ? "El registro de donantes no está configurado en el servidor."
-                      : "No se pudo guardar el registro. Inténtalo de nuevo más tarde."}
+                    ? "PayPal Checkout no está configurado correctamente en el servidor."
+                    : "No se pudo iniciar el checkout de PayPal. Inténtalo de nuevo más tarde."
+                  : status === "config"
+                    ? "El registro de donantes no está configurado en el servidor."
+                    : "No se pudo guardar el registro. Inténtalo de nuevo más tarde."}
               </AlertDescription>
             </Alert>
           ) : null}
@@ -394,16 +355,12 @@ export function DonationOptions() {
               >
                 {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {status === "sending"
-                  ? selectedMethod.id === "wompi"
-                    ? "Preparando pago…"
-                    : selectedMethod.id === "paypal"
-                      ? "Preparando PayPal…"
-                      : "Guardando datos…"
-                  : selectedMethod.id === "wompi"
-                    ? "Pagar con Wompi"
-                    : selectedMethod.id === "daviplata"
-                      ? "Guardar datos y ver cuenta"
-                      : "Guardar datos y continuar a PayPal"}
+                  ? selectedMethod.id === "paypal"
+                    ? "Preparando PayPal…"
+                    : "Guardando datos…"
+                  : selectedMethod.id === "daviplata"
+                    ? "Guardar datos y ver cuenta"
+                    : "Guardar datos y continuar a PayPal"}
               </Button>
               {!isReady ? (
                 <p className="mt-2 text-center text-xs text-muted-foreground">

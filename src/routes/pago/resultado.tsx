@@ -3,12 +3,12 @@ import { z } from "zod";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { CustomerAuthShell } from "@/components/CustomerAuthShell";
-import { customerSessionFn } from "@/lib/customer-auth-server";
+import { customerSessionFn } from "@/lib/server/customer-auth-server";
 import {
   capturePayPalDonationFn,
   getCustomerPurchaseFn,
   getDonationPaymentStatusFn,
-} from "@/lib/purchase-server";
+} from "@/lib/server/purchase-server";
 
 export const Route = createFileRoute("/pago/resultado")({
   validateSearch: (search) =>

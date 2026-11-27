@@ -13,8 +13,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { CustomerAuthShell } from "@/components/CustomerAuthShell";
-import { customerSessionFn, registerCustomerFn } from "@/lib/customer-auth-server";
-import { startServicePurchaseFn } from "@/lib/purchase-server";
+import { customerSessionFn, registerCustomerFn } from "@/lib/server/customer-auth-server";
+import { startServicePurchaseFn } from "@/lib/server/purchase-server";
 
 export const Route = createFileRoute("/cuenta/registro")({
   validateSearch: (search) => z.object({ serviceId: z.string().uuid().optional() }).parse(search),

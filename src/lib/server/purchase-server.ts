@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { getAdminSessionForServer } from "@/lib/auth-server";
-import { customerSessionFn } from "@/lib/customer-auth-server";
+import { getAdminSessionForServer } from "@/lib/server/auth-server";
+import { customerSessionFn } from "@/lib/server/customer-auth-server";
 
 type Purchase = {
   id: string;
@@ -170,67 +170,6 @@ export const startServicePurchaseFn = createServerFn({ method: "POST" })
       "customer-data:full-name",
       `${session.user.firstName} ${session.user.lastName}`.trim(),
     );
-
-    return { ok: true, checkoutUrl: checkout.toString() };
-  });
-
-const startDonationSchema = z.object({
-  nombre: z.string().trim().min(1).max(200),
-  correo: z.string().trim().email().max(320),
-  telefono: z
-    .string()
-    .trim()
-    .min(7)
-    .max(50)
-    .refine((value) => (value.match(/\d/g)?.length ?? 0) >= 7),
-  monto: z.number().int().min(1000).max(100_000_000),
-  website: z.string().max(0).optional(),
-});
-
-export type StartDonationResult =
-  { ok: true; checkoutUrl: string } | { ok: false; error: "config" | "database" };
-
-export const startDonationCheckoutFn = createServerFn({ method: "POST" })
-  .validator((input: z.infer<typeof startDonationSchema>) => startDonationSchema.parse(input))
-  .handler(async ({ data }): Promise<StartDonationResult> => {
-    if (data.website) return { ok: false, error: "database" };
-
-    const supabase = getSupabaseAdminClient();
-    const wompi = getWompiConfig();
-    if (!supabase || !wompi) return { ok: false, error: "config" };
-
-    const amountCents = data.monto * 100;
-    const paymentReference = `don_${crypto.randomUUID().replaceAll("-", "")}`;
-    const { data: donation, error } = await supabase
-      .from("donations")
-      .insert({
-        donor_name: data.nombre,
-        donor_email: data.correo,
-        donor_phone: data.telefono,
-        amount_cents: amountCents,
-        currency: "COP",
-        payment_method: "wompi",
-        payment_reference: paymentReference,
-      })
-      .select("id")
-      .single();
-
-    if (error || !donation) {
-      console.error("[donaciones] No se pudo registrar la donación:", error);
-      return { ok: false, error: "database" };
-    }
-
-    const signature = await sha256(`${paymentReference}${amountCents}COP${wompi.integritySecret}`);
-    const appUrl = (env("APP_URL") ?? "http://localhost:8080").replace(/\/+$/, "");
-    const checkout = new URL("https://checkout.wompi.co/p/");
-    checkout.searchParams.set("public-key", wompi.publicKey);
-    checkout.searchParams.set("currency", "COP");
-    checkout.searchParams.set("amount-in-cents", String(amountCents));
-    checkout.searchParams.set("reference", paymentReference);
-    checkout.searchParams.set("signature:integrity", signature);
-    checkout.searchParams.set("redirect-url", `${appUrl}/pago/resultado?donation=${donation.id}`);
-    checkout.searchParams.set("customer-data:email", data.correo);
-    checkout.searchParams.set("customer-data:full-name", data.nombre);
 
     return { ok: true, checkoutUrl: checkout.toString() };
   });

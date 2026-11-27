@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
-import { getAdminSessionForServer } from "@/lib/auth-server";
+import { getAdminSessionForServer } from "@/lib/server/auth-server";
 
 const BUCKET = "catalog-images";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;

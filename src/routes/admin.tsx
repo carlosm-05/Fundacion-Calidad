@@ -43,15 +43,15 @@ import {
   setCatalogItemActiveFn,
   type ProductRecord,
   type ServiceRecord,
-} from "@/lib/catalog-server";
+} from "@/lib/server/catalog-server";
 import {
   getAdminDonationsFn,
   getAdminPurchasesFn,
   reviewOfflineDonationFn,
   type AdminDonation,
   type AdminPurchase,
-} from "@/lib/purchase-server";
-import { logoutFn, sessionFn } from "@/lib/auth-server";
+} from "@/lib/server/purchase-server";
+import { logoutFn, sessionFn } from "@/lib/server/auth-server";
 
 const title = "Panel de administración | Fundación Calidad";
 const description = "Panel privado de administración de Fundación Calidad.";
@@ -493,8 +493,9 @@ function DonationList({
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        Verifica manualmente DaviPlata y donaciones antiguas de PayPal.me. Wompi y el nuevo PayPal
-        Checkout se actualizan automáticamente cuando la pasarela confirma el pago.
+        Verifica manualmente DaviPlata y donaciones antiguas de PayPal.me. PayPal Checkout y los
+        registros históricos de Wompi se actualizan automáticamente cuando la pasarela confirma el
+        pago.
       </p>
       {reviewError ? (
         <Alert variant="destructive">

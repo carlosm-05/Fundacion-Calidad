@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { processWompiEvent } from "@/lib/purchase-server";
+import { processWompiEvent } from "@/lib/server/purchase-server";
 
 export const Route = createFileRoute("/api/wompi-event")({
   server: {

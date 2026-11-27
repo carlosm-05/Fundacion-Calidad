@@ -5,8 +5,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CustomerAuthShell } from "@/components/CustomerAuthShell";
-import { customerSessionFn, loginCustomerFn } from "@/lib/customer-auth-server";
-import { startServicePurchaseFn } from "@/lib/purchase-server";
+import { customerSessionFn, loginCustomerFn } from "@/lib/server/customer-auth-server";
+import { startServicePurchaseFn } from "@/lib/server/purchase-server";
 
 export const Route = createFileRoute("/cuenta/login")({
   validateSearch: (search) => z.object({ serviceId: z.string().uuid().optional() }).parse(search),

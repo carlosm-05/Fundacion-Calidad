@@ -7,8 +7,8 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { getPublishedCatalogFn } from "@/lib/catalog-server";
-import { startServicePurchaseFn } from "@/lib/purchase-server";
+import { getPublishedCatalogFn } from "@/lib/server/catalog-server";
+import { startServicePurchaseFn } from "@/lib/server/purchase-server";
 
 export const Route = createFileRoute("/productos-servicios")({
   loader: () => getPublishedCatalogFn(),
