@@ -42,7 +42,6 @@ La página de inicio presenta la fundación, misión y valores, proyectos, cifra
 | `/cuenta/compras` | Historial de compras de la cuenta autenticada. |
 | `/pago/resultado` | Estado de una compra o donación después del checkout. |
 | `/metalmecanicos` | Redirige a `/productos-servicios` por compatibilidad. |
-| `/api/wompi-event` | Webhook POST de Wompi para compras de servicios y registros históricos. |
 | `/api/paypal-event` | Webhook POST para eventos de PayPal. |
 | `/api/catalog-images` | Endpoint privado que recibe imágenes del catálogo. |
 | `/api/catalog-technical-sheets` | Endpoint privado que prepara la carga de fichas técnicas PDF. |
