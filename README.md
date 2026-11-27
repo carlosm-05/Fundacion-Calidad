@@ -70,7 +70,6 @@ Las imágenes y las fichas técnicas se guardan en buckets públicos de Supabase
 
 URLs de notificación para registrar en las plataformas de pago:
 
-- Wompi (compras de servicios y registros históricos): `https://<dominio-de-produccion>/api/wompi-event`
 - PayPal: `https://<dominio-de-produccion>/api/paypal-event`
 
 En local, confirma que los proveedores permiten enviar webhooks a tu entorno; un `localhost` normalmente no es accesible desde ellos. Configura los entornos de prueba antes de activar pagos reales y realiza una prueba controlada de cada flujo.
@@ -149,7 +148,6 @@ Las migraciones están en `supabase/migrations/`. Para una base de datos nueva, 
 4. `expand_product_technical_sheet_size.sql`
 5. `clientes_compras.sql`
 6. `admin_email_transition.sql` — solo si se está realizando la transición de la cuenta administrativa prevista por ese script.
-7. `donaciones_wompi.sql`
 8. `donaciones_multimetodo.sql`
 9. `donaciones_paypal_usd.sql`
 
